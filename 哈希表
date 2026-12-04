@@ -31,7 +31,7 @@ MyHashSet* myHashSetCreate(){
     return obj;
 }
 
-void addList(List *list,int key){
+void addList(List *list,int key){#区分插入和添加
     List *temp=list->next;
     List *newnode=(List*)malloc(sizeof(List));
     newnode->val=key;
