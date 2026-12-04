@@ -9,3 +9,90 @@ f(key)=key%p,模数p一般取质数
 还有一种是拉链法，对应的值给与指针相互连接
   拉链法：核心思路：哈希数组的每个位置都对应一条链表，所有哈希值相同的元素，都挂在同一条链表上。
   这是目前工业界和刷题环境中最主流的实现：C++ 的 `unordered_map`、Java 的 `HashMap`、力扣 C 环境的 `uthash`，底层都是拉链法。
+
+拉链法定义哈希表
+#define Max 769
+typedef struct Node{
+    int val;
+    struct Node *next;
+}List;
+
+typedef struct {
+    List *hash[Max];
+} MyHashSet;
+
+MyHashSet* myHashSetCreate(){
+    MyHashSet *obj=(MyHashSet*)malloc(sizeof(MyHashSet));
+    for(int i=0;i<Max;i++){
+        obj->hash[i]=(List*)malloc(sizeof(List));
+        obj->hash[i]->val=i;
+        obj->hash[i]->next=NULL;
+    }
+    return obj;
+}
+
+void addList(List *list,int key){
+    List *temp=list->next;
+    List *newnode=(List*)malloc(sizeof(List));
+    newnode->val=key;
+    list->next=newnode;
+    newnode->next=temp;
+    return;
+}
+
+void deleList(List *list,int key){
+    List *curr=list->next;
+    List *pre=list;
+    while(curr!=NULL){
+        if(curr->val==key){
+            pre->next=curr->next;
+            free(curr); 
+            return;          
+        }
+        pre=curr;
+        curr=pre->next;
+    }
+}
+
+bool isContain(List *list,int key){
+    List *cur=list->next;
+    while(cur!=NULL){
+        if(cur->val==key){
+            return true;
+        }
+        cur=cur->next;
+    }
+    return false;
+}
+
+void freeList(List *list){
+    List *cur=list;
+    List *temp=NULL ;
+    while(cur!=NULL){
+        temp=cur;
+        cur=cur->next;
+        free(temp);
+    }
+}
+
+void myHashSetAdd(MyHashSet* obj, int key) {
+    if(isContain(obj->hash[key%Max],key)){
+        return;
+    }
+    addList(obj->hash[key%Max],key);
+}
+
+void myHashSetRemove(MyHashSet* obj, int key) {
+    deleList(obj->hash[key%Max],key);
+}
+
+bool myHashSetContains(MyHashSet* obj, int key) {
+    return isContain(obj->hash[key%Max],key);
+}
+
+void myHashSetFree(MyHashSet* obj) {
+    for(int i=0;i<Max;i++){
+        freeList(obj->hash[i]);
+    }
+    free(obj);
+}
