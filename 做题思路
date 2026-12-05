@@ -4,12 +4,11 @@
   基本模板：
     for(int i=0;i<arrSize;i++){
         sum+=arr[i];
-        //if（i<k){
+        int left=i-k+1;
+        //if（left){
             continue;
             }
-        if(i>=k-1){
             根据需要做处理
-            }
             sum-=arr[i-k+1];
         }
     }
