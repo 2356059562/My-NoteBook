@@ -13,3 +13,22 @@ int LowerBound(vector<int>& nums,int target){
         }
         return left;
     }
+
+举例
+`[1,2,2,2,3]`，`target = 2`
+下界返回第一个2，上界最后一个2
+
+int UpperBound(vector<int>& nums, int target){
+    int left = 0;
+    int right = nums.size() - 1;
+    while(left <= right){
+        int mid = left + (right - left) / 2;
+        if(target >= nums[mid]){  // 唯一核心区别：这里多了等号
+            left = mid + 1;
+        }
+        else{
+            right = mid - 1;
+        }
+    }
+    return left;
+}
