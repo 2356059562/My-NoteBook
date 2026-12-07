@@ -24,7 +24,7 @@
         for(int i=0;i<n;i++){
             cnt[s[i]]++;
             while(cnt[s[i]]>1){
-                cnt[s[left]]--;
+                cnt[s[left]]--;//核心代码，端点左移
                 left++;
             }
             ma=max(ma,i-left+1);
