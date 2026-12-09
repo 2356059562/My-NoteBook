@@ -32,3 +32,35 @@ int UpperBound(vector<int>& nums, int target){
     }
     return left;
 }
+
+从数组中找一个除数，每个数除以除数求和，比较是否小于threshold
+class Solution {
+    int check(vector<int>& nums, int m,int threshold){
+        long long sum = 0;
+            for (int i = 0; i < nums.size(); i++) {
+                sum += (nums[i] + m - 1) / m;上取整转化公式
+                if (sum > threshold) {
+                    return 0;
+                }
+            }
+            return 1;
+    }
+public:
+    int smallestDivisor(vector<int>& nums, int threshold) {
+        int left = 1;有除数为零的情况设置为1
+        int right = nums[0];
+        for (int i = 0; i < nums.size(); i++) {
+            right = max(right, nums[i]);
+        }
+        while (left <= right) {
+            int mid = left + (right - left) / 2;
+            if(check(nums,mid,threshold)){
+                right=mid-1;小于右端点左移直至找出最大的
+            }
+            else{
+                left=mid+1;大于左端点右移
+            }
+        }
+        return left;
+    }
+};
